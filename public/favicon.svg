@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#080c14"/>
-  <text x="32" y="42" font-family="ui-monospace, monospace" font-size="28" font-weight="500" fill="#e9e4d8" text-anchor="middle">zn</text>
-  <rect x="46" y="34" width="8" height="8" fill="#ffb224"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 442 512.52"><path fill="#feb227" fill-rule="nonzero" d="M442 512.52H0v-102.5l209.93-273.9-2.46-4.92H35.25L20.49 0h418.23v102.5L231.25 376.39l2.46 4.92H442z"/></svg>
