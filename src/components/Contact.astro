@@ -1,5 +1,6 @@
 ---
 import { contact, site } from '../data/portfolio';
+const emailLocal = site.email.split('@')[0];
 ---
 
 <section id="contact" class="border-t border-line">
@@ -19,7 +20,8 @@ import { contact, site } from '../data/portfolio';
         data-magnetic
         class="inline-block bg-signal px-8 py-4 font-mono text-base font-medium text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
-        {site.email}
+        <span class="sm:hidden">{emailLocal}</span>
+        <span class="hidden sm:inline">{site.email}</span>
       </a>
     </div>
   </div>
@@ -27,12 +29,12 @@ import { contact, site } from '../data/portfolio';
 
 <footer class="border-t border-line">
   <div
-    class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between"
+    class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 items-center text-center sm:flex-row sm:items-center sm:justify-between"
   >
     <p class="font-mono text-sm text-slate">
       © {new Date().getFullYear()} {site.name}. Built with Astro.
     </p>
-    <ul class="flex gap-6">
+    <ul class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
       {
         site.socials.map((social) => (
           <li>

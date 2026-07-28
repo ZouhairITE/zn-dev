@@ -11,6 +11,7 @@ export interface Project {
   stack: string[];
   outcome: string;
   url?: string;
+  image?: string;
 }
 
 export interface Experience {
@@ -32,6 +33,7 @@ export const site = {
   socials: [
     { label: 'GitHub', url: 'https://github.com/ZouhairITE' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/zouhair-nasser' },
+    { label: 'WhatsApp', url: 'https://wa.me/963958286803' },
   ],
 };
 
@@ -51,36 +53,39 @@ export const about = {
     'My work spans e-learning platforms, multi-tenant systems, digital transformation products, and performance-focused dashboards built with modern web frameworks.',
   ],
   stats: [
-    { value: '5', label: 'years building web products' },
-    { value: '9', label: 'real-world product teams' },
-    { value: '100%', label: 'focused on performance and maintainability' },
+    { value: '+5', label: 'years building web products' },
+    { value: '+10', label: 'real-world product teams' },
+    { value: '100%', label: 'detail oriented and quality-focused' },
   ],
 };
 
 export const projects: Project[] = [
   {
-    name: 'Adrus',
-    role: 'Web Developer',
-    stack: ['Vue', 'Nuxt.js', 'TypeScript', 'SSG'],
-    outcome:
-      'Built an e-learning platform for hosting, marketing, and selling online courses with a seamless discovery-to-playback experience.',
-    url: '#',
-  },
-  {
-    name: 'Eduly Platform',
-    role: 'Web Developer',
-    stack: ['Vue', 'Nuxt.js', 'Multi-tenant architecture', 'Accessibility'],
-    outcome:
-      'Delivered a modular K12 e-learning system for educational institutions with responsive, accessible dashboards and scalable tenancy.',
-    url: '#',
-  },
-  {
     name: 'CCDCP',
     role: 'Frontend Developer & Product Manager',
-    stack: ['Vue', 'Multilanguage interfaces', 'Automation'],
+    stack: ['Next.js', 'Automation', 'Deployment', 'SSG'],
     outcome:
-      'Led the digital transformation of a chamber of commerce platform, delivering website, control panel, and mobile app readiness for launch.',
-    url: '#',
+      'Led the digital transformation of Damascus Countryside Chamber of Commerce platform, delivering website, control panel, and mobile app readiness for launch.',
+    url: 'https://ccdcp.net',
+    image: '/ccdcp.png',
+  },
+  {
+    name: 'Adrus',
+    role: 'Web Developer',
+    stack: ['React', 'Next.js', 'TypeScript', 'SSG'],
+    outcome:
+      'Built an e-learning platform for hosting, marketing, and selling online courses with a seamless discovery-to-playback experience.',
+    url: 'http://72.62.17.76:7001/ar',
+    image: '/adrus.png',
+  },
+  {
+    name: 'Seelbach+Schäfer GmbH Website',
+    role: 'Frontend Developer',
+    stack: ['Vue', 'Nuxt.js', 'Wordpress', 'CMS'],
+    outcome:
+      'Built a responsive, corporate website for Seelbach+Schäfer, focusing on accessibility and easy content editing.',
+    url: 'https://seelbach-architekten.de',
+    image: '/seelbach-schaefer.png',
   },
 ];
 
