@@ -1,5 +1,5 @@
 /**
- * All site content lives here. Edit this file to make the portfolio yours —
+ * All site content lives here. Edit this file to make the portfolio yours -
  * no component changes needed.
  *
  * Style rules for this file: no em-dashes, max one middle dot per line.
@@ -24,107 +24,152 @@ export const site = {
   name: 'Zouhair Nasser',
   firstName: 'Zouhair',
   title: 'Web Developer',
-  email: 'hello@zouhairnasser.dev',
-  location: 'Available remotely',
-  url: 'https://zouhairnasser.dev',
+  email: 'zouhair.nasser.ite@gmail.com',
+  location: 'Damascus, Syria',
+  url: 'https://github.com/ZouhairITE',
   description:
-    'Zouhair Nasser is a web developer with 6 years of experience building fast, accessible web applications.',
+    'Web developer proficient in frontend development technologies with a passion for software engineering and computer science.',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/zouhairnasser' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/zouhairnasser' },
-    { label: 'X', url: 'https://x.com/zouhairnasser' },
+    { label: 'GitHub', url: 'https://github.com/ZouhairITE' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/zouhair-nasser' },
   ],
 };
 
 export const hero = {
-  typed: 'web developer · 6 years, open to work',
+  typed: 'web developer · frontend development · software engineering',
   statement:
-    'I build fast, accessible web applications, and I sweat the details most people scroll past.',
+    'I build fast, accessible web experiences and care deeply about the details most people scroll past.',
   primaryCta: { label: 'View work', href: '#work' },
   secondaryCta: { label: 'Get in touch', href: '#contact' },
 };
 
-export const marquee = 'Open to senior roles and select freelance';
+export const marquee = 'Available for hire and open to freelance, ready to build your next web product.';
 
 export const about = {
   paragraphs: [
-    "I'm Zouhair, a web developer with six years of experience shipping products end to end: first wireframe to last Lighthouse audit. I care about the whole surface of a project, the architecture nobody sees and the two-pixel misalignment everybody feels.",
-    'My work sits at the intersection of engineering and design. I write TypeScript that a stranger can pick up, and interfaces that load before doubt does. Performance budgets, accessibility, and honest copy are features, not afterthoughts.',
+    'I am a web developer proficient in frontend development technologies with a strong passion for software engineering and computer science.',
+    'My work spans e-learning platforms, multi-tenant systems, digital transformation products, and performance-focused dashboards built with modern web frameworks.',
   ],
   stats: [
-    { value: '6', label: 'years shipping for the web' },
-    { value: '30+', label: 'projects delivered end to end' },
-    { value: '98', label: 'median Lighthouse score' },
+    { value: '5', label: 'years building web products' },
+    { value: '9', label: 'real-world product teams' },
+    { value: '100%', label: 'focused on performance and maintainability' },
   ],
 };
 
 export const projects: Project[] = [
   {
-    name: 'Meridian Commerce',
-    role: 'Lead frontend developer',
-    stack: ['Next.js', 'TypeScript', 'Stripe', 'Tailwind'],
+    name: 'Adrus',
+    role: 'Web Developer',
+    stack: ['Vue', 'Nuxt.js', 'TypeScript', 'SSG'],
     outcome:
-      'Rebuilt the storefront and checkout for a regional retailer. Conversion up 23%, LCP cut from 4.1s to 1.4s.',
+      'Built an e-learning platform for hosting, marketing, and selling online courses with a seamless discovery-to-playback experience.',
     url: '#',
   },
   {
-    name: 'Fieldnote',
-    role: 'Full-stack developer',
-    stack: ['Astro', 'React', 'Postgres', 'Cloudflare'],
+    name: 'Eduly Platform',
+    role: 'Web Developer',
+    stack: ['Vue', 'Nuxt.js', 'Multi-tenant architecture', 'Accessibility'],
     outcome:
-      'A research tool for field scientists that syncs offline observations to the cloud. 4,000 active users on edge infrastructure.',
+      'Delivered a modular K12 e-learning system for educational institutions with responsive, accessible dashboards and scalable tenancy.',
     url: '#',
   },
   {
-    name: 'Ledgerline',
-    role: 'Frontend developer',
-    stack: ['React', 'D3.js', 'WebSockets', 'Vite'],
+    name: 'CCDCP',
+    role: 'Frontend Developer & Product Manager',
+    stack: ['Vue', 'Multilanguage interfaces', 'Automation'],
     outcome:
-      'Real-time financial dashboards rendering 50k data points without dropping a frame, for a fintech processing millions daily.',
-    url: '#',
-  },
-  {
-    name: 'Atelier OS',
-    role: 'Design engineer',
-    stack: ['Vue', 'Node.js', 'Figma API', 'Docker'],
-    outcome:
-      'Internal design-ops platform for a 40-person studio. Asset pipeline automation that saved roughly 12 hours a week.',
+      'Led the digital transformation of a chamber of commerce platform, delivering website, control panel, and mobile app readiness for launch.',
     url: '#',
   },
 ];
 
 export const experience: Experience[] = [
   {
-    period: '2023-now',
-    title: 'Senior Web Developer',
-    company: 'Northwind Digital',
-    summary:
-      'Leading frontend architecture across client projects. Set the performance budget, mentor two developers, and own the component library.',
-  },
-  {
-    period: '2021-2023',
+    period: 'Jun 2026 – Present',
     title: 'Web Developer',
-    company: 'Studio Meridian',
+    company: 'Adrus',
     summary:
-      'Built e-commerce and marketing sites end to end. Introduced static rendering and CI checks that cut deploy regressions to near zero.',
+      'Developed a comprehensive e-learning platform for hosting, marketing, and selling online courses with a seamless user journey from discovery to progress tracking.',
   },
   {
-    period: '2019-2021',
-    title: 'Junior Web Developer',
-    company: 'Freelance',
+    period: 'Sep 2025 – Jul 2026',
+    title: 'Web Developer',
+    company: 'Eduly Platform',
     summary:
-      'Shipped sites for local businesses and startups. Learned the full stack the honest way: by being the only person on the call.',
+      'Managed the end-to-end development of a multi-tenant K12 e-learning system, delivering a responsive, accessible experience for students and educators.',
+  },
+  {
+    period: 'Dec 2025 – Jul 2026',
+    title: 'Frontend Developer & Product Manager',
+    company: 'Damascus Countryside Chamber of Commerce Digital Platform (CCDCP)',
+    summary:
+      'Oversaw product lifecycle and frontend delivery for a multi-language automation platform including website, control panel, and mobile-ready features.',
+  },
+  {
+    period: 'Mar 2025 – Jul 2025',
+    title: 'Frontend Developer',
+    company: 'Cooplus (Technologies LLC)',
+    summary:
+      'Built an online shopping platform integrated with the Emirati Industrial Coop and optimized it for strong performance and usability.',
+  },
+  {
+    period: '2023 – 2025',
+    title: 'Frontend Developer',
+    company: 'Workiom (Workiom Inc.)',
+    summary:
+      'Delivered new features for a data and task management system, integrating APIs with automation workflows and writing clean, structured frontend code.',
+  },
+  {
+    period: 'Feb 2023 – May 2023',
+    title: 'Full-Stack Developer',
+    company: 'CodeLabs (Damascus University)',
+    summary:
+      'Built a code-sharing platform and developer community using Next.js, React, and WebContainers with a custom Monaco Editor experience.',
+  },
+  {
+    period: 'Feb 2023 – May 2023',
+    title: 'Frontend Developer',
+    company: 'Tasleha App (Warshatec.co for Smart Solutions)',
+    summary:
+      'Created a clean, dynamic dashboard with Vue 3, including CRUD operations, filters, and performant data interactions.',
+  },
+  {
+    period: 'Dec 2022 – Feb 2023',
+    title: 'Frontend Developer',
+    company: 'Tasharok NGOs Platform (Warshatec.co for Smart Solutions)',
+    summary:
+      'Built a scalable Vue 2 codebase and developed a high-performance report builder for NGO operations.',
+  },
+  {
+    period: '2021 – 2022',
+    title: 'Frontend Developer',
+    company: 'Minarets ERP (Global Al-Motakamel)',
+    summary:
+      'Worked across accounting, archiving, core, and CRM modules while maintaining version control and building a reusable component library.',
   },
 ];
 
 export const stack: { group: string; items: string[] }[] = [
-  { group: 'core', items: ['TypeScript', 'React', 'Astro', 'Next.js', 'Vue'] },
-  { group: 'styling', items: ['Tailwind CSS', 'CSS architecture', 'Design tokens'] },
-  { group: 'backend', items: ['Node.js', 'Postgres', 'REST', 'Edge functions'] },
-  { group: 'craft', items: ['Performance', 'Accessibility', 'Testing', 'CI/CD'] },
+  {
+    group: 'frameworks',
+    items: ['React.js', 'Next.js', 'Vue.js', 'Nuxt.js', 'Angular.js'],
+  },
+  {
+    group: 'backend',
+    items: ['PHP', 'Laravel', 'Node.js', 'Nest.js', 'Prisma'],
+  },
+  {
+    group: 'architecture',
+    items: ['Monorepos', 'RxJS', 'MySQL', 'GraphQL', 'Apollo'],
+  },
+  {
+    group: 'tools',
+    items: ['Git', 'Cypress.io', 'Docker', 'Python'],
+  },
 ];
 
 export const contact = {
   heading: "Let's build something worth shipping.",
-  body: "I'm open to senior roles and select freelance work. The fastest way to reach me is email. I answer within a day.",
+  body: 'I am open to senior roles and select freelance work. The fastest way to reach me is email at zouhair.nasser.ite@gmail.com.',
 };

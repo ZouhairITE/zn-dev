@@ -38,31 +38,21 @@ const items = Array(6).fill(marquee);
     const track = document.querySelector('[data-marquee-track]') as HTMLElement | null;
     const group = document.querySelector('[data-marquee-group="0"]') as HTMLElement | null;
     if (!root || !track || !group) return;
-
-    const BASE_SPEED = 0.55; // px per frame, ambient drift
+    const SPEED = 1; // px per frame (increased)
     let x = 0;
-    let boost = 0;
-    let lastScroll = window.scrollY;
     let visible = false;
     let raf = 0;
+    let paused = false;
 
     const loop = () => {
-      const sy = window.scrollY;
-      const delta = sy - lastScroll;
-      lastScroll = sy;
-
-      // scroll velocity feeds the marquee, then decays (Jhey: kinetic energy)
-      boost += Math.max(-9, Math.min(9, delta * 0.22));
-      boost *= 0.93;
-
-      const speed = -BASE_SPEED + boost;
-      x -= speed;
-
+      if (paused) {
+        raf = 0;
+        return;
+      }
       const width = group.offsetWidth;
       if (width > 0) {
-        // wrap seamlessly within one group width, either direction
-        x = ((x % width) + width) % width;
-        track.style.transform = `translate3d(${-x}px, 0, 0)`;
+        x = (x + SPEED) % width;
+        track.style.transform = `translate3d(${ -x }px, 0, 0)`;
       }
       raf = requestAnimationFrame(loop);
     };
@@ -71,7 +61,6 @@ const items = Array(6).fill(marquee);
       ([entry]) => {
         visible = entry.isIntersecting;
         if (visible) {
-          lastScroll = window.scrollY;
           raf = requestAnimationFrame(loop);
         } else {
           cancelAnimationFrame(raf);
@@ -80,6 +69,30 @@ const items = Array(6).fill(marquee);
       { threshold: 0 },
     );
     io.observe(root);
+
+    // Pause on hover (and touch) so user can read the strip
+    root.addEventListener('mouseenter', () => {
+      paused = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    });
+    root.addEventListener('mouseleave', () => {
+      if (paused) {
+        paused = false;
+        if (visible) raf = requestAnimationFrame(loop);
+      }
+    });
+    root.addEventListener('touchstart', () => {
+      paused = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }, { passive: true });
+    root.addEventListener('touchend', () => {
+      if (paused) {
+        paused = false;
+        if (visible) raf = requestAnimationFrame(loop);
+      }
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) cancelAnimationFrame(raf);
