@@ -1,0 +1,91 @@
+---
+import { marquee } from '../data/portfolio';
+
+// One strip, duplicated for a seamless loop. rAF-driven so scroll
+// velocity can lean on the speed (Jhey), decaying back to base pace.
+const items = Array(6).fill(marquee);
+---
+
+<div
+  class="marquee border-y border-line py-5 select-none"
+  aria-hidden="true"
+  data-marquee
+>
+  <div class="marquee-track" data-marquee-track>
+    {
+      [0, 1].map((group) => (
+        <span class="inline-flex items-center" data-marquee-group={group}>
+          {items.map((text) => (
+            <span class="inline-flex items-baseline">
+              <span class="px-6 font-display text-2xl font-bold tracking-tight text-bone/90 uppercase md:text-3xl">
+                {text}
+              </span>
+              <span class="text-xl text-signal">✦</span>
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const initMarquee = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const root = document.querySelector('[data-marquee]');
+    const track = document.querySelector('[data-marquee-track]') as HTMLElement | null;
+    const group = document.querySelector('[data-marquee-group="0"]') as HTMLElement | null;
+    if (!root || !track || !group) return;
+
+    const BASE_SPEED = 0.55; // px per frame, ambient drift
+    let x = 0;
+    let boost = 0;
+    let lastScroll = window.scrollY;
+    let visible = false;
+    let raf = 0;
+
+    const loop = () => {
+      const sy = window.scrollY;
+      const delta = sy - lastScroll;
+      lastScroll = sy;
+
+      // scroll velocity feeds the marquee, then decays (Jhey: kinetic energy)
+      boost += Math.max(-9, Math.min(9, delta * 0.22));
+      boost *= 0.93;
+
+      const speed = -BASE_SPEED + boost;
+      x -= speed;
+
+      const width = group.offsetWidth;
+      if (width > 0) {
+        // wrap seamlessly within one group width, either direction
+        x = ((x % width) + width) % width;
+        track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          lastScroll = window.scrollY;
+          raf = requestAnimationFrame(loop);
+        } else {
+          cancelAnimationFrame(raf);
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(root);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (visible) raf = requestAnimationFrame(loop);
+    });
+  };
+
+  initMarquee();
+</script>

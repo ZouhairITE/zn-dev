@@ -1,0 +1,47 @@
+---
+import { site } from '../data/portfolio';
+
+const links = [
+  { label: 'work', href: '#work' },
+  { label: 'about', href: '#about' },
+  { label: 'experience', href: '#experience' },
+  { label: 'contact', href: '#contact' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-sm">
+  <nav
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+    aria-label="Primary"
+  >
+    <a
+      href="#top"
+      class="font-mono text-sm font-medium tracking-wide text-bone transition-colors duration-200 hover:text-signal"
+    >
+      zn<span class="text-signal">.</span>dev
+    </a>
+    <ul class="flex items-center gap-6">
+      {
+        links.map((link) => (
+          <li class="hidden sm:list-item">
+            <a
+              href={link.href}
+              data-scramble
+              class="nav-link font-mono text-sm text-slate transition-colors duration-200 hover:text-bone"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={`mailto:${site.email}`}
+          class="pressable inline-block border border-line px-3 py-1.5 font-mono text-sm text-bone hover:border-signal hover:text-signal"
+        >
+          email
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,160 @@
+<canvas
+  id="sonar-field"
+  class="absolute inset-0 h-full w-full"
+  aria-hidden="true"></canvas>
+
+<script>
+  // Sonar field — a dot grid that brightens around the cursor and rings on click.
+  // Deferred with requestIdleCallback, capped DPR, paused off-screen / hidden tab.
+  const init = () => {
+    const canvas = document.getElementById('sonar-field') as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const SPACING = 30;
+    const GLOW_RADIUS = 170;
+
+    const SIGNAL = { r: 255, g: 178, b: 36 };
+
+    let width = 0;
+    let height = 0;
+    let dots: { x: number; y: number }[] = [];
+    const mouse = { x: -9999, y: -9999 };
+    const ripples: { x: number; y: number; t: number }[] = [];
+    let raf = 0;
+    let running = false;
+    let start = performance.now();
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      const cols = Math.ceil(width / SPACING) + 1;
+      const rows = Math.ceil(height / SPACING) + 1;
+      const ox = (width - (cols - 1) * SPACING) / 2;
+      const oy = (height - (rows - 1) * SPACING) / 2;
+      for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+          dots.push({ x: ox + i * SPACING, y: oy + j * SPACING });
+        }
+      }
+    };
+
+    const draw = (now: number) => {
+      const time = (now - start) / 1000;
+      ctx.clearRect(0, 0, width, height);
+
+      // prune ripples older than 2.4s
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        if (time - ripples[i].t > 2.4) ripples.splice(i, 1);
+      }
+
+      for (const d of dots) {
+        let intensity = 0.1; // base visibility
+
+        // gentle ambient wave
+        intensity += 0.05 * (0.5 + 0.5 * Math.sin(d.x * 0.012 + d.y * 0.009 + time * 0.7));
+
+        // cursor proximity glow
+        const dx = d.x - mouse.x;
+        const dy = d.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < GLOW_RADIUS) {
+          const falloff = 1 - dist / GLOW_RADIUS;
+          intensity += falloff * falloff * 0.75;
+        }
+
+        // ripple rings
+        let size = 1.1;
+        for (const r of ripples) {
+          const age = time - r.t;
+          const radius = age * 260;
+          const rd = Math.abs(Math.hypot(d.x - r.x, d.y - r.y) - radius);
+          if (rd < 46) {
+            const band = (1 - rd / 46) * (1 - age / 2.4);
+            intensity += band * 0.9;
+            size += band * 1.4;
+          }
+        }
+
+        intensity = Math.min(intensity, 1);
+        ctx.fillStyle = `rgba(${SIGNAL.r}, ${SIGNAL.g}, ${SIGNAL.b}, ${intensity.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const frame = (now: number) => {
+      if (!running) return;
+      draw(now);
+      raf = requestAnimationFrame(frame);
+    };
+
+    const play = () => {
+      if (running || reduced) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    };
+    const pause = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    resize();
+
+    if (reduced) {
+      // static field, no motion
+      draw(performance.now());
+      window.addEventListener('resize', () => {
+        resize();
+        draw(performance.now());
+      });
+      return;
+    }
+
+    const host = canvas.parentElement ?? canvas;
+    host.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    host.addEventListener('pointerleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+    host.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      ripples.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        t: (performance.now() - start) / 1000,
+      });
+    });
+
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? play() : pause()),
+      { threshold: 0 },
+    );
+    io.observe(canvas);
+    document.addEventListener('visibilitychange', () =>
+      document.hidden ? pause() : play(),
+    );
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    });
+  };
+
+  setTimeout(init, 150);
+</script>

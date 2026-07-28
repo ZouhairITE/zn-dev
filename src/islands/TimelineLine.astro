@@ -1,0 +1,41 @@
+<script>
+  // Timeline line — scaleY tracks scroll progress through the experience list.
+  // rAF only while the section is on screen; direct style writes (no scroll
+  // listener, no CSS var cascade). Reduced motion or no-JS: line stays full.
+  const initTimeline = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const line = document.querySelector('.timeline-line') as HTMLElement | null;
+    const list = line?.parentElement;
+    if (reduced || !line || !list) return;
+
+    let raf = 0;
+    let running = false;
+
+    const update = () => {
+      const rect = list.getBoundingClientRect();
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.innerHeight * 0.85 - rect.top) / rect.height),
+      );
+      line.style.transform = `scaleY(${progress.toFixed(3)})`;
+      if (running) raf = requestAnimationFrame(update);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        running = entry.isIntersecting;
+        cancelAnimationFrame(raf);
+        if (running) raf = requestAnimationFrame(update);
+      },
+      { threshold: 0 },
+    );
+    io.observe(list);
+
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (running && !document.hidden) raf = requestAnimationFrame(update);
+    });
+  };
+
+  initTimeline();
+</script>

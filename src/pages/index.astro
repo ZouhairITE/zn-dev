@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../islands/Marquee.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Contact from '../components/Contact.astro';
+import Reveal from '../islands/Reveal.astro';
+import Magnetic from '../islands/Magnetic.astro';
+import Scramble from '../islands/Scramble.astro';
+import TimelineLine from '../islands/TimelineLine.astro';
+---
+
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Work />
+    <About />
+    <Experience />
+    <Stack />
+    <Contact />
+  </main>
+  <Reveal />
+  <Magnetic />
+  <Scramble />
+  <TimelineLine />
+</Base>

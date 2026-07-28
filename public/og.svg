@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#080c14"/>
+  <g fill="#ffb224" opacity="0.14">
+    <circle cx="150" cy="120" r="2.5"/><circle cx="210" cy="120" r="2.5"/><circle cx="270" cy="120" r="2.5"/>
+    <circle cx="150" cy="180" r="2.5"/><circle cx="210" cy="180" r="2.5"/><circle cx="270" cy="180" r="2.5"/>
+    <circle cx="150" cy="240" r="2.5"/><circle cx="210" cy="240" r="2.5"/><circle cx="270" cy="240" r="2.5"/>
+    <circle cx="330" cy="120" r="2.5"/><circle cx="330" cy="180" r="2.5"/><circle cx="330" cy="240" r="2.5"/>
+  </g>
+  <text x="120" y="300" font-family="monospace" font-size="26" fill="#ffb224">// web developer — 6 years</text>
+  <text x="112" y="410" font-family="sans-serif" font-size="92" font-weight="800" fill="#e9e4d8">ZOUHAIR NASSER</text>
+  <text x="120" y="480" font-family="sans-serif" font-size="30" fill="#8a93a6">Fast, accessible web applications.</text>
+</svg>

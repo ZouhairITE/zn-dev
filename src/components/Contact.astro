@@ -1,0 +1,53 @@
+---
+import { contact, site } from '../data/portfolio';
+---
+
+<section id="contact" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <p class="eyebrow reveal">// contact</p>
+    <h2
+      class="reveal reveal-title mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-bone md:text-7xl"
+    >
+      {contact.heading}
+    </h2>
+    <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate">
+      {contact.body}
+    </p>
+    <div class="reveal mt-10">
+      <a
+        href={`mailto:${site.email}`}
+        data-magnetic
+        class="inline-block bg-signal px-8 py-4 font-mono text-base font-medium text-ink"
+      >
+        {site.email}
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-line">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="font-mono text-sm text-slate">
+      © {new Date().getFullYear()} {site.name}. Built with Astro.
+    </p>
+    <ul class="flex gap-6">
+      {
+        site.socials.map((social) => (
+          <li>
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-scramble
+              class="font-mono text-sm text-slate transition-colors duration-200 hover:text-signal"
+            >
+              {social.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

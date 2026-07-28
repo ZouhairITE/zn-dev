@@ -1,0 +1,106 @@
+<script>
+  // Char dodge — hero name letters ease away from the cursor and settle back.
+  // Jhey playfulness with Jakub restraint: critically-damped lerp, no overshoot.
+  const init = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const name = document.getElementById('hero-name');
+    if (reduced || coarse || !name) return;
+
+    const chars = [...name.querySelectorAll('.hero-char')] as HTMLElement[];
+    if (!chars.length) return;
+
+    const RADIUS = 130;
+    const PUSH = 34;
+    const state = chars.map(() => ({ x: 0, y: 0, tx: 0, ty: 0 }));
+    const mouse = { x: -9999, y: -9999 };
+    let raf = 0;
+    let active = false;
+    let visible = false;
+
+    const measure = () =>
+      chars.map((el) => {
+        const r = el.getBoundingClientRect();
+        // store in document coords; convert to viewport coords per frame
+        return { cx: r.left + r.width / 2, docY: r.top + r.height / 2 + window.scrollY };
+      });
+    let centers = measure();
+
+    const tick = () => {
+      let moving = false;
+      const sy = window.scrollY;
+      for (let i = 0; i < chars.length; i++) {
+        const s = state[i];
+        const dx = centers[i].cx + s.x - mouse.x;
+        const dy = centers[i].docY - sy + s.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < RADIUS && dist > 0.01) {
+          const f = (1 - dist / RADIUS) ** 2 * PUSH;
+          s.tx = (dx / dist) * f;
+          s.ty = (dy / dist) * f;
+        } else {
+          s.tx = 0;
+          s.ty = 0;
+        }
+        // smooth deceleration, no overshoot (Jakub bounce: 0)
+        s.x += (s.tx - s.x) * 0.16;
+        s.y += (s.ty - s.y) * 0.16;
+        if (Math.abs(s.x) > 0.05 || Math.abs(s.y) > 0.05 || s.tx !== 0 || s.ty !== 0) {
+          moving = true;
+          chars[i].style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0)`;
+        } else if (chars[i].style.transform) {
+          chars[i].style.transform = '';
+        }
+      }
+      if (moving) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        active = false;
+      }
+    };
+
+    const wake = () => {
+      if (!active && visible) {
+        active = true;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        wake();
+      },
+      { passive: true },
+    );
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) centers = measure();
+      },
+      { threshold: 0 },
+    );
+    io.observe(name);
+
+    let rt: ReturnType<typeof setTimeout>;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => (centers = measure()), 150);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        active = false;
+      }
+    });
+  };
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => setTimeout(init, 400));
+  } else {
+    setTimeout(init, 600);
+  }
+</script>

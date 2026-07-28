@@ -1,0 +1,47 @@
+<script>
+  // Scramble — nav links decode on hover, resolving left to right.
+  // Occasional interaction, ~380ms: inside Emil's fast-motion budget.
+  const initScramble = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const POOL = '!<>-_\\/[]{}=+*^?#';
+
+    document.querySelectorAll('[data-scramble]').forEach((node) => {
+      const el = node as HTMLElement;
+      const original = el.textContent ?? '';
+      let frame = 0;
+      let timer: ReturnType<typeof setInterval> | null = null;
+
+      el.addEventListener('pointerenter', () => {
+        if (timer) clearInterval(timer);
+        frame = 0;
+        const total = original.length;
+        timer = setInterval(() => {
+          frame += 1;
+          const resolved = Math.floor((frame / 14) * total);
+          let out = '';
+          for (let i = 0; i < total; i++) {
+            const ch = original[i];
+            out +=
+              i < resolved || ch === ' ' ? ch : POOL[Math.floor(Math.random() * POOL.length)];
+          }
+          el.textContent = out;
+          if (resolved >= total) {
+            el.textContent = original;
+            if (timer) clearInterval(timer);
+            timer = null;
+          }
+        }, 26);
+      });
+
+      el.addEventListener('pointerleave', () => {
+        if (timer) clearInterval(timer);
+        timer = null;
+        el.textContent = original;
+      });
+    });
+  };
+
+  initScramble();
+</script>
