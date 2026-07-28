@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://zouhairnasser.dev',
+  site: 'https://me.zouhair-nasser-ite.workers.dev/',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

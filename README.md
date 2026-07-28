@@ -77,7 +77,7 @@ The site is configured as a static Astro project and can be deployed to any stat
 
 ## Notes
 
-- The site `site` URL is currently set to `https://zouhairnasser.dev` in `astro.config.mjs`.
+- The site `site` URL is currently set to `https://me.zouhair-nasser-ite.workers.dev/` in `astro.config.mjs`.
 - Fonts are loaded using `@fontsource-variable` packages in the project dependencies.
 
 ## Contact
