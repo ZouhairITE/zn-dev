@@ -1,16 +1,49 @@
 ---
-import '../styles/global.css';
-import { site } from '../data/portfolio';
-import bricolageWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import "../styles/global.css";
+import { site } from "../data/portfolio";
+import bricolageWoff2 from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = `${site.name} - ${site.title}`, description = site.description } = Astro.props;
+const {
+  title = `${site.name} - ${site.title}`,
+  description = site.description,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
+const socialImage = new URL(site.socialImage ?? "/og.svg", site.url);
+const ogImageAlt = `${site.name} portfolio preview`;
+const structuredData = JSON.stringify(
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        url: site.url,
+        name: site.name,
+        description: site.description,
+        publisher: {
+          "@type": "Person",
+          name: site.name,
+          sameAs: site.socials.map((item) => item.url),
+        },
+      },
+      {
+        "@type": "Person",
+        name: site.name,
+        url: site.url,
+        jobTitle: site.title,
+        description: site.description,
+        sameAs: site.socials.map((item) => item.url),
+      },
+    ],
+  },
+  null,
+  2,
+);
 ---
 
 <!doctype html>
@@ -20,20 +53,51 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
 
-    <link rel="preload" href={bricolageWoff2} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={bricolageWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={interWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:secure_url" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image" content={`${site.url}/og.svg`} />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:secure_url" content={`${site.url}/og.svg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#080c14" />
+    <script type="application/ld+json" set:html={structuredData} />
   </head>
   <body>
     <a

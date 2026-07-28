@@ -27,9 +27,10 @@ export const site = {
   title: 'Web Developer',
   email: 'zouhair.nasser.ite@gmail.com',
   location: 'Damascus, Syria',
-  url: 'https://github.com/ZouhairITE',
+  url: 'https://me.zouhair-nasser-ite.workers.dev',
+  socialImage: '/og.png',
   description:
-    'Web developer proficient in frontend development technologies with a passion for software engineering and computer science.',
+    'Frontend developer portfolio showcasing performance-focused, accessible web experiences built with Astro and modern frontend tooling.',
   socials: [
     { label: 'GitHub', url: 'https://github.com/ZouhairITE' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/zouhair-nasser' },
