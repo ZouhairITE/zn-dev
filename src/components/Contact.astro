@@ -1,6 +1,6 @@
 ---
-import { contact, site } from '../data/portfolio';
-const emailLocal = site.email.split('@')[0];
+import { contact, site } from "../data/portfolio";
+const emailLocal = site.email.split("@")[0];
 ---
 
 <section id="contact" class="border-t border-line">
@@ -18,7 +18,7 @@ const emailLocal = site.email.split('@')[0];
       <a
         href={`mailto:${site.email}`}
         data-magnetic
-        class="inline-block bg-signal px-8 py-4 font-mono text-base font-medium text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        class="inline-block bg-signal px-8 py-4 font-mono text-base font-bold text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         <span class="sm:hidden">{emailLocal}</span>
         <span class="hidden sm:inline">{site.email}</span>
@@ -32,7 +32,8 @@ const emailLocal = site.email.split('@')[0];
     class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 items-center text-center sm:flex-row sm:items-center sm:justify-between"
   >
     <p class="font-mono text-sm text-slate">
-      © {new Date().getFullYear()} {site.name}. Built with Astro.
+      © {new Date().getFullYear()}
+      {site.name}. Built with Astro.
     </p>
     <ul class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
       {

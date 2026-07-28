@@ -1,9 +1,9 @@
 ---
-import { hero, site } from '../data/portfolio';
-import SonarField from '../islands/SonarField.astro';
-import CharDodge from '../islands/CharDodge.astro';
+import { hero, site } from "../data/portfolio";
+import SonarField from "../islands/SonarField.astro";
+import CharDodge from "../islands/CharDodge.astro";
 
-const words = site.name.toUpperCase().split(' ');
+const words = site.name.toUpperCase().split(" ");
 ---
 
 <section id="top" class="relative flex min-h-dvh items-center overflow-hidden">
@@ -26,7 +26,7 @@ const words = site.name.toUpperCase().split(' ');
         words.map((word, wi) => (
           <span class="mask-line" style={`--d: ${0.25 + wi * 0.14}s`}>
             <span aria-hidden="true">
-              {word.split('').map((ch) => (
+              {word.split("").map((ch) => (
                 <span class="hero-char">{ch}</span>
               ))}
             </span>
@@ -46,7 +46,7 @@ const words = site.name.toUpperCase().split(' ');
       <a
         href={hero.primaryCta.href}
         data-magnetic
-        class="inline-block bg-signal px-6 py-3 font-mono text-sm font-medium text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        class="inline-block bg-signal px-6 py-3 font-mono text-sm font-bold text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         {hero.primaryCta.label}
       </a>
@@ -70,13 +70,13 @@ const words = site.name.toUpperCase().split(' ');
 </section>
 
 <script>
-  const el = document.getElementById('typed-line');
-  const caret = document.getElementById('typed-caret');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = document.getElementById("typed-line");
+  const caret = document.getElementById("typed-caret");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (el && !reduced) {
-    const text = el.dataset.text ?? '';
-    el.textContent = '';
+    const text = el.dataset.text ?? "";
+    el.textContent = "";
     let i = 0;
     const tick = () => {
       i += 1;
@@ -84,11 +84,11 @@ const words = site.name.toUpperCase().split(' ');
       if (i < text.length) {
         setTimeout(tick, 30 + Math.random() * 38);
       } else if (caret) {
-        setTimeout(() => (caret.style.display = 'none'), 1800);
+        setTimeout(() => (caret.style.display = "none"), 1800);
       }
     };
     setTimeout(tick, 500);
   } else if (caret) {
-    caret.style.display = 'none';
+    caret.style.display = "none";
   }
 </script>

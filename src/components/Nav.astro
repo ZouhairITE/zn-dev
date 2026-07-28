@@ -1,15 +1,17 @@
 ---
-import { site } from '../data/portfolio';
+import { site } from "../data/portfolio";
 
 const links = [
-  { label: '<work>', href: '#work' },
-  { label: '<about>', href: '#about' },
-  { label: '<experience>', href: '#experience' },
-  { label: '<contact>', href: '#contact' },
+  { label: "<work>", href: "#work" },
+  { label: "<about>", href: "#about" },
+  { label: "<experience>", href: "#experience" },
+  { label: "<contact>", href: "#contact" },
 ];
 ---
 
-<header class="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-sm">
+<header
+  class="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-sm"
+>
   <nav
     class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
     aria-label="Primary"
@@ -20,7 +22,7 @@ const links = [
     >
       zn<span class="text-signal">.</span>dev
     </a>
-    <ul class="flex items-center gap-6">
+    <ul class="flex items-center gap-4 md:gap-6">
       {
         links.map((link) => (
           <li class="hidden sm:list-item">
@@ -36,10 +38,20 @@ const links = [
       }
       <li>
         <a
+          href="https://drive.google.com/uc?export=download&id=1sMDOjT1yzhCUJyyZVJSm3xSIchfFt4DB"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pressable inline-block border border-line px-3 py-1.5 font-mono text-sm text-bone hover:border-signal hover:text-signal"
+        >
+          Download CV
+        </a>
+      </li>
+      <li>
+        <a
           href={`mailto:${site.email}`}
           class="pressable inline-block border border-line px-3 py-1.5 font-mono text-sm text-bone hover:border-signal hover:text-signal"
         >
-          email me
+          Email me
         </a>
       </li>
     </ul>
