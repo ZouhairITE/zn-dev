@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-12T23:45:00.000Z",
+  "title": "Design System: Zouhair Nasser Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Safelight Amber",
+        "canonical": "#ffb224",
+        "tonalRamp": [
+          "oklch(25% 0.05 70)",
+          "oklch(35% 0.08 72)",
+          "oklch(45% 0.11 73)",
+          "oklch(55% 0.135 74)",
+          "oklch(65% 0.15 74)",
+          "oklch(78% 0.155 75)",
+          "oklch(87% 0.12 77)",
+          "oklch(94% 0.06 80)"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Warm Bone",
+        "canonical": "#e9e4d8",
+        "tonalRamp": [
+          "oklch(20% 0.01 85)",
+          "oklch(32% 0.012 85)",
+          "oklch(45% 0.015 85)",
+          "oklch(58% 0.018 87)",
+          "oklch(70% 0.02 88)",
+          "oklch(80% 0.02 89)",
+          "oklch(91% 0.02 90)",
+          "oklch(96% 0.012 92)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Steel Slate",
+        "canonical": "#8a93a6",
+        "tonalRamp": [
+          "oklch(18% 0.015 255)",
+          "oklch(28% 0.02 252)",
+          "oklch(38% 0.025 250)",
+          "oklch(48% 0.03 250)",
+          "oklch(63% 0.03 250)",
+          "oklch(74% 0.025 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(93% 0.01 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blueprint Ink",
+        "canonical": "#080c14",
+        "tonalRamp": [
+          "oklch(16% 0.02 255)",
+          "oklch(24% 0.02 253)",
+          "oklch(32% 0.022 251)",
+          "oklch(42% 0.025 250)",
+          "oklch(54% 0.025 249)",
+          "oklch(66% 0.02 248)",
+          "oklch(78% 0.015 248)",
+          "oklch(90% 0.008 248)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Darkroom Panel",
+        "canonical": "#0e1522",
+        "tonalRamp": [
+          "oklch(18% 0.02 255)",
+          "oklch(26% 0.022 253)",
+          "oklch(35% 0.025 251)",
+          "oklch(45% 0.025 250)",
+          "oklch(56% 0.025 249)",
+          "oklch(68% 0.02 248)",
+          "oklch(80% 0.014 248)",
+          "oklch(91% 0.008 248)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline Graphite",
+        "canonical": "#1c2635",
+        "tonalRamp": [
+          "oklch(22% 0.025 250)",
+          "oklch(30% 0.025 250)",
+          "oklch(40% 0.028 250)",
+          "oklch(50% 0.028 249)",
+          "oklch(60% 0.026 249)",
+          "oklch(72% 0.02 248)",
+          "oklch(83% 0.014 248)",
+          "oklch(92% 0.008 248)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only; uppercase, one per site." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and the contact heading." },
+      "body": { "displayName": "Body", "purpose": "Statements and summaries in Steel Slate." },
+      "label": { "displayName": "Label (engineering voice)", "purpose": "Eyebrows, nav, buttons, chips, periods, metadata." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default ease for reveals, hovers, and entrances." },
+      { "name": "ease-out-back", "value": "cubic-bezier(0.34, 1.3, 0.64, 1)", "purpose": "Slight overshoot for playful snap moments." },
+      { "name": "duration-press", "value": "150ms", "purpose": "Tactile press compression (scale 0.97)." },
+      { "name": "duration-hover", "value": "200-300ms", "purpose": "Color and border state swaps." },
+      { "name": "duration-reveal", "value": "700-900ms", "purpose": "Scroll reveals; titles add blur settling." },
+      { "name": "duration-enter", "value": "900ms-1s", "purpose": "Load choreography: masked-line and rise entrances." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The safelight action: amber fill, ink mono label, square corners, magnetic, presses to 97%.",
+      "html": "<button class=\"ds-btn-primary\">VIEW WORK</button>",
+      "css": ".ds-btn-primary { background: var(--color-signal); color: var(--color-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; font-weight: 700; padding: 12px 24px; border: none; border-radius: 0; cursor: pointer; transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; } .ds-btn-primary:hover { background: color-mix(in srgb, var(--color-signal) 90%, transparent); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: hairline graphite border, bone label, warms to amber on hover.",
+      "html": "<button class=\"ds-btn-ghost\">GET IN TOUCH</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: var(--color-bone); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; padding: 12px 24px; border: 1px solid var(--color-line); border-radius: 0; cursor: pointer; transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s, border-color 0.2s; } .ds-btn-ghost:hover { border-color: var(--color-signal); color: var(--color-signal); } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "Mono tag-style nav label in slate; hover lifts to bone and draws a 1px amber underline left to right.",
+      "html": "<a class=\"ds-nav-link\" href=\"#work\">&lt;work&gt;</a>",
+      "css": ".ds-nav-link { position: relative; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; color: var(--color-slate); text-decoration: none; transition: color 0.2s; } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; background: var(--color-signal); transform: scaleX(0); transform-origin: right; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link:hover { color: var(--color-bone); } .ds-nav-link:hover::after { transform: scaleX(1); transform-origin: left; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square mono tag for stack items; warms to amber when its parent row is hovered.",
+      "html": "<span class=\"ds-chip\">Next.js</span>",
+      "css": ".ds-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--color-slate); border: 1px solid var(--color-line); border-radius: 0; padding: 4px 10px; transition: color 0.3s, border-color 0.3s; } .ds-chip:hover { color: var(--color-signal); border-color: color-mix(in srgb, var(--color-signal) 40%, transparent); }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "custom",
+      "description": "The rationed engineering-voice eyebrow: mono amber code comment, hero and contact only.",
+      "html": "<p class=\"ds-eyebrow\">// contact me</p>",
+      "css": ".ds-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; letter-spacing: 0.025em; color: var(--color-signal); margin: 0; }"
+    },
+    {
+      "name": "Work Row",
+      "kind": "custom",
+      "description": "Signature hairline-separated project row; name warms to amber and a mono arrow slides in on hover.",
+      "html": "<a class=\"ds-work-row\" href=\"#\"><span class=\"ds-work-head\"><span class=\"ds-work-name\">CCDCP</span><span class=\"ds-work-role\">Frontend Developer &amp; Product Manager</span></span><span class=\"ds-work-outcome\">Led the digital transformation of Damascus Countryside Chamber of Commerce platform.</span><span class=\"ds-work-arrow\" aria-hidden=\"true\">-&gt;</span></a>",
+      "css": ".ds-work-row { display: block; border-top: 1px solid var(--color-line); padding: 32px 0; text-decoration: none; } .ds-work-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; } .ds-work-name { font-family: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; color: var(--color-bone); transition: color 0.3s; } .ds-work-role { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; color: var(--color-slate); } .ds-work-outcome { display: block; margin-top: 12px; max-width: 42rem; line-height: 1.625; color: var(--color-slate); } .ds-work-arrow { display: inline-block; margin-top: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-signal); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s, transform 0.3s; } .ds-work-row:hover .ds-work-name { color: var(--color-signal); } .ds-work-row:hover .ds-work-arrow { opacity: 1; transform: translateX(0); }"
+    },
+    {
+      "name": "Stat Block",
+      "kind": "custom",
+      "description": "About-rail stat: mono slate label over a large display value, keyed by a 2px graphite left rule.",
+      "html": "<div class=\"ds-stat\"><span class=\"ds-stat-label\">years building web products</span><span class=\"ds-stat-value\">+5</span></div>",
+      "css": ".ds-stat { border-left: 2px solid var(--color-line); padding-left: 24px; } .ds-stat-label { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; color: var(--color-slate); } .ds-stat-value { display: block; font-family: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif; font-size: 3rem; font-weight: 700; letter-spacing: -0.025em; color: var(--color-bone); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Darkroom",
+    "overview": "A pitch-dark workspace lit by a single amber safelight. The page is not decorated; it is exposed, like film. Content develops out of darkness through masked-line reveals and blur rises, a faint film grain sits over everything, and the one warm light in the room — Safelight Amber — marks exactly what the visitor should touch next. Typography does the talking: a big grotesque display voice for identity and section titles, a small mono engineering voice for labels, tags, and metadata.\n\nDensity is generous and editorial. Sections are full-width bands separated by 1px hairlines, never cards. The system rejects the generic dark-mode SaaS register: no gradient color washes, no neon glows, no glassmorphism, no pill buttons.",
+    "keyCharacteristics": [
+      "Pitch-dark canvas with warm (not blue-white) text",
+      "One amber accent, rationed like light in a darkroom",
+      "Square, instrument-like controls with immediate tactile press feedback",
+      "Code syntax as ornament: <work> tags, // comments, .frameworks group labels",
+      "Motion as developing chemistry: masked rises, blur settling, a timeline line that draws itself"
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Safelight Amber appears on roughly 10% or less of any screen. Its rarity is the point: in a darkroom, the safelight guides; it does not illuminate.", "section": "colors" },
+      { "name": "The No Glare Rule", "body": "Never pure white text and never pure black backgrounds. Text is bone, ground is ink.", "section": "colors" },
+      { "name": "The Rationed Eyebrow Rule", "body": "The mono amber eyebrow (// comment style) appears only at the hero and contact — the entrance and the exit.", "section": "typography" },
+      { "name": "The Two Voices Rule", "body": "Display and mono carry the design; Inter stays quiet between them. Never set labels in Inter or body copy in Bricolage.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest and in every state. If an element needs to feel closer, blur what's behind it — do not drop a shadow.", "section": "elevation" },
+      { "name": "The Sharp Corner Rule", "body": "Default radius is 0. Curves appear only where the material demands them: 2px for focus, 4px for media, circles for dots.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Safelight Amber to interactive intent and key metadata — buttons, eyebrows, focus, caret, timeline markers (The One Voice Rule).",
+      "Do write labels in the mono engineering voice: <work>, // contact me, .frameworks.",
+      "Do separate sections with 1px Hairline Graphite borders and vertical rhythm, never card boxes.",
+      "Do keep buttons square with a fast press compression (150ms, scale 0.97).",
+      "Do reveal content with the masked-line or blur-rise choreography using the expo ease (cubic-bezier(0.22, 1, 0.36, 1)), and honor prefers-reduced-motion fully."
+    ],
+    "donts": [
+      "Don't use gradient color washes, neon glows, or glassmorphism cards — depth comes from tonal layering and grain.",
+      "Don't round buttons or chips into pills (The Sharp Corner Rule).",
+      "Don't introduce pure white text or pure black backgrounds (The No Glare Rule).",
+      "Don't add drop shadows to any surface or state (The Flat-By-Default Rule).",
+      "Don't spread the amber eyebrow beyond hero and contact (The Rationed Eyebrow Rule)."
+    ]
+  }
+}
