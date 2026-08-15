@@ -1,0 +1,81 @@
+<script>
+  // Scroll pulse — one shared scroll driver for the page:
+  //   1. amber progress hairline under the nav (position metadata)
+  //   2. smoothed scroll velocity published on window.__znVelocity
+  //      (the marquee leans on it; decays to rest when scrolling stops)
+  //   3. active-section state on nav links (IO middle band)
+  // rAF runs only while scrolling or settling; no work at rest.
+  const initScrollPulse = () => {
+    const bar = document.querySelector('.scroll-progress') as HTMLElement | null;
+    const win = window as unknown as { __znVelocity?: number };
+    let lastY = window.scrollY;
+    let velocity = 0;
+    let raf = 0;
+    let running = false;
+
+    const paintProgress = () => {
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, p)).toFixed(4)})`;
+    };
+
+    const loop = () => {
+      const y = window.scrollY;
+      const dv = y - lastY;
+      lastY = y;
+      velocity += (dv - velocity) * 0.18; // critically-damped smoothing
+      paintProgress();
+      win.__znVelocity = velocity;
+      if (Math.abs(velocity) > 0.05 || dv !== 0) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        running = false;
+        win.__znVelocity = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!running) {
+        running = true;
+        lastY = window.scrollY;
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', paintProgress, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        running = false;
+      } else {
+        wake();
+      }
+    });
+    paintProgress();
+
+    // Active-section underline on nav links (functional, kept for reduced motion)
+    const links = new Map<string, HTMLElement>();
+    document.querySelectorAll<HTMLElement>('nav .nav-link').forEach((a) => {
+      const id = a.getAttribute('href')?.replace('#', '');
+      if (id) links.set(id, a);
+    });
+    const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+    if (sections.length && links.size) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            links.forEach((a) => a.classList.remove('is-active'));
+            links.get(entry.target.id)?.classList.add('is-active');
+          }
+        },
+        { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+  };
+
+  initScrollPulse();
+</script>

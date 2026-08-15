@@ -1,0 +1,13 @@
+npm notice run zouhair-nasser-portfolio@1.0.0 npx
+npm notice run astro dev --port 4321
+Another astro dev server is already running.
+
+  URL:  http://localhost:4321
+  PID:  15016
+
+Run `astro dev stop` to stop it, or use `astro dev --force` to replace it.
+  Location:
+    D:\work\protfolio\node_modules\astro\dist\cli\dev\index.js:153:13
+  Stack trace:
+    at dev (file:///D:/work/protfolio/node_modules/astro/dist/cli/dev/index.js:153:13)
+    at async cli (file:///D:/work/protfolio/node_modules/astro/dist/cli/index.js:220:5)

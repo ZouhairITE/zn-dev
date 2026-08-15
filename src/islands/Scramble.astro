@@ -1,11 +1,33 @@
 <script>
   // Scramble — nav links decode on hover, resolving left to right.
   // Occasional interaction, ~380ms: inside Emil's fast-motion budget.
+  // [data-scramble-once] elements (section titles) decode a single time
+  // when they first enter view — the engineering voice greeting each section.
   const initScramble = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
     const POOL = '!<>-_\\/[]{}=+*^?#';
+
+    const playOnce = (el: HTMLElement, original: string) => {
+      let frame = 0;
+      const total = original.length;
+      const timer = setInterval(() => {
+        frame += 1;
+        const resolved = Math.floor((frame / 14) * total);
+        let out = '';
+        for (let i = 0; i < total; i++) {
+          const ch = original[i];
+          out +=
+            i < resolved || ch === ' ' ? ch : POOL[Math.floor(Math.random() * POOL.length)];
+        }
+        el.textContent = out;
+        if (resolved >= total) {
+          el.textContent = original;
+          clearInterval(timer);
+        }
+      }, 26);
+    };
 
     document.querySelectorAll('[data-scramble]').forEach((node) => {
       const el = node as HTMLElement;
@@ -41,6 +63,22 @@
         el.textContent = original;
       });
     });
+
+    const onceTargets = [...document.querySelectorAll('[data-scramble-once]')] as HTMLElement[];
+    if (onceTargets.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            io.unobserve(el);
+            playOnce(el, el.textContent ?? '');
+          }
+        },
+        { threshold: 0.6 },
+      );
+      onceTargets.forEach((el) => io.observe(el));
+    }
   };
 
   initScramble();

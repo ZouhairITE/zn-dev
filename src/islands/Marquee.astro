@@ -38,8 +38,10 @@ const items = Array(6).fill(marquee);
     const track = document.querySelector('[data-marquee-track]') as HTMLElement | null;
     const group = document.querySelector('[data-marquee-group="0"]') as HTMLElement | null;
     if (!root || !track || !group) return;
-    const SPEED = 1; // px per frame (increased)
+    const SPEED = 1; // px per frame base pace
+    const win = window as unknown as { __znVelocity?: number };
     let x = 0;
+    let skew = 0;
     let visible = false;
     let raf = 0;
     let paused = false;
@@ -51,8 +53,14 @@ const items = Array(6).fill(marquee);
       }
       const width = group.offsetWidth;
       if (width > 0) {
-        x = (x + SPEED) % width;
-        track.style.transform = `translate3d(${ -x }px, 0, 0)`;
+        // Scroll velocity leans on the pace (Jhey): fast scroll speeds the
+        // strip, scrolling up walks it backwards; skew follows, smoothed.
+        const v = win.__znVelocity ?? 0;
+        x = (x + SPEED + v * 0.55) % width;
+        if (x < 0) x += width;
+        const targetSkew = Math.max(-5, Math.min(5, v * 0.25));
+        skew += (targetSkew - skew) * 0.2;
+        track.style.transform = `translate3d(${-x.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
       }
       raf = requestAnimationFrame(loop);
     };

@@ -5,6 +5,7 @@ import { experience } from '../data/portfolio';
 <section id="experience" class="border-t border-line">
   <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
     <h2
+      data-scramble-once
       class="reveal reveal-title font-display text-4xl font-bold tracking-tight text-bone md:text-6xl"
     >
       Six years, three chapters
@@ -18,9 +19,9 @@ import { experience } from '../data/portfolio';
       ></span>
       {
         experience.map((job) => (
-          <li class="reveal relative">
+          <li class="timeline-entry reveal relative">
             <span
-              class="absolute top-1.5 -left-[37px] h-2.5 w-2.5 rounded-full bg-signal md:-left-[53px]"
+              class="timeline-dot absolute top-1.5 -left-[37px] h-2.5 w-2.5 rounded-full md:-left-[53px]"
               aria-hidden="true"
             />
             <p class="font-mono text-sm text-signal">{job.period}</p>

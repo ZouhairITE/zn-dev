@@ -12,7 +12,7 @@
 
     const RADIUS = 130;
     const PUSH = 34;
-    const state = chars.map(() => ({ x: 0, y: 0, tx: 0, ty: 0 }));
+    const state = chars.map(() => ({ x: 0, y: 0, tx: 0, ty: 0, w: 0, tw: 0 }));
     const mouse = { x: -9999, y: -9999 };
     let raf = 0;
     let active = false;
@@ -35,21 +35,29 @@
         const dy = centers[i].docY - sy + s.y - mouse.y;
         const dist = Math.hypot(dx, dy);
         if (dist < RADIUS && dist > 0.01) {
-          const f = (1 - dist / RADIUS) ** 2 * PUSH;
-          s.tx = (dx / dist) * f;
-          s.ty = (dy / dist) * f;
+          const f = (1 - dist / RADIUS) ** 2;
+          s.tx = (dx / dist) * f * PUSH;
+          s.ty = (dy / dist) * f * PUSH;
+          // weight wave: chars near the cursor set heavier (Bricolage 700 -> 800)
+          s.tw = f * 100;
         } else {
           s.tx = 0;
           s.ty = 0;
+          s.tw = 0;
         }
         // smooth deceleration, no overshoot (Jakub bounce: 0)
         s.x += (s.tx - s.x) * 0.16;
         s.y += (s.ty - s.y) * 0.16;
-        if (Math.abs(s.x) > 0.05 || Math.abs(s.y) > 0.05 || s.tx !== 0 || s.ty !== 0) {
+        s.w += (s.tw - s.w) * 0.2;
+        const wActive = s.w > 1 || s.tw !== 0;
+        if (Math.abs(s.x) > 0.05 || Math.abs(s.y) > 0.05 || s.tx !== 0 || s.ty !== 0 || wActive) {
           moving = true;
           chars[i].style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0)`;
-        } else if (chars[i].style.transform) {
+          chars[i].style.fontVariationSettings =
+            s.w > 1 ? `'wght' ${(700 + s.w).toFixed(0)}` : '';
+        } else if (chars[i].style.transform || chars[i].style.fontVariationSettings) {
           chars[i].style.transform = '';
+          chars[i].style.fontVariationSettings = '';
         }
       }
       if (moving) {

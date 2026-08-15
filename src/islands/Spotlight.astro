@@ -1,0 +1,74 @@
+<div
+  id="spotlight"
+  aria-hidden="true"
+  class="pointer-events-none fixed top-0 left-0 z-20 hidden h-[42rem] w-[42rem] rounded-full opacity-0 transition-opacity duration-700 md:block"
+>
+</div>
+
+<script>
+  // Spotlight — the carried safelight: a faint amber wash that follows the
+  // cursor and warms whatever it passes. Fine pointers only, transform-only
+  // lerp, fades out when the pointer leaves or the tab hides.
+  const initSpotlight = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const el = document.getElementById('spotlight');
+    if (reduced || !fine || !el) return;
+
+    el.style.background =
+      'radial-gradient(closest-side, rgb(255 178 36 / 0.055), transparent 72%)';
+
+    const HALF = 336; // half of 42rem at 16px root
+    let tx = -9999,
+      ty = -9999,
+      x = -9999,
+      y = -9999,
+      raf = 0,
+      running = false;
+
+    const apply = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      el.style.transform = `translate3d(${(x - HALF).toFixed(1)}px, ${(y - HALF).toFixed(1)}px, 0)`;
+      if (Math.abs(x - tx) > 0.2 || Math.abs(y - ty) > 0.2) {
+        raf = requestAnimationFrame(apply);
+      } else {
+        running = false;
+      }
+    };
+
+    const wake = () => {
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(apply);
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (x === -9999) {
+          x = e.clientX;
+          y = e.clientY;
+        }
+        tx = e.clientX;
+        ty = e.clientY;
+        if (el.style.opacity !== '1') el.style.opacity = '1';
+        wake();
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      el.style.opacity = '0';
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        running = false;
+        el.style.opacity = '0';
+      }
+    });
+  };
+
+  initSpotlight();
+</script>

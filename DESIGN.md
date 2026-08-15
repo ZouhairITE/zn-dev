@@ -101,6 +101,7 @@ The palette is a near-monochrome darkroom (ink, panel, bone, slate, graphite hai
 ### Named Rules
 **The One Voice Rule.** Safelight Amber appears on roughly 10% or less of any screen. Its rarity is the point: in a darkroom, the safelight guides; it does not illuminate.
 **The No Glare Rule.** Never pure white (`#ffffff`) text and never pure black (`#000000`) backgrounds. Text is bone, ground is ink.
+**The Carried Safelight Rule.** Light beyond the rationed amber UI exists only as atmosphere: a faint cursor-carried wash (the Spotlight, ~5.5%) and two static light leaks (hero top-right, contact floor, ≤9%). No new hues, no glows on components, never above text in a way that hurts reading.
 
 ## Typography
 
@@ -156,16 +157,16 @@ Controls are tactile instruments: square, mono-labeled, immediate. They respond 
 - **State:** on work-row hover the whole group warms — border to amber at 40%, text to amber
 
 ### Navigation
-- Fixed top bar: ink at 80% opacity with backdrop blur over a 60% graphite hairline. Logo `zn.dev` in mono with an amber dot. Links are mono `<tag>`-style labels in slate; hover lifts to bone and draws a 1px amber underline left-to-right (scramble effect on the characters). Utility actions (Download CV, Email me) are small ghost buttons. Section links hide below `sm`.
+- Fixed top bar: ink at 80% opacity with backdrop blur over a 60% graphite hairline. Logo `zn.dev` in mono with an amber dot. Links are mono `<tag>`-style labels in slate; hover lifts to bone and draws a 1px amber underline left-to-right (scramble effect on the characters). The link for the section currently in view keeps its underline drawn (active state). A 1px amber scroll-progress hairline rides the bar's bottom edge. Utility actions (Download CV, Email me) are small ghost buttons. Section links hide below `sm`.
 
 ### Work Rows (signature)
-- Full-width list rows separated by hairlines, no cards. Project name in display Title size warms to amber on hover while a mono `->` arrow slides in from the left. On pointer devices, a preview panel trails the cursor (panel-backed image, 4px radius, mono caption), unclipping from inset with an expo ease.
+- Full-width list rows separated by hairlines, no cards. On hover the row develops: a Darkroom Panel wash sweeps in left-to-right, the project name in display Title size warms to amber, and a mono `->` arrow slides in from the left. On pointer devices, a preview panel trails the cursor (panel-backed image, 4px radius, mono caption), unclipping from inset with an expo ease while the image develops from underexposed (dark, desaturated) to full exposure.
 
 ### Timeline (signature)
-- A 1px graphite vertical line with an amber progress line drawn by scroll; 2.5px square-cropped amber dots mark each entry. Period in amber mono label, role in display Title, company in quiet body text after a `·`.
+- A 1px graphite vertical line with an amber progress line drawn by scroll; 2.5px square-cropped dots mark each entry. Dots rest as graphite under JS and ignite to amber (small back-ease pop) as the drawn line passes them, retreating again on scroll-up. Period in amber mono label, role in display Title, company in quiet body text after a `·`.
 
 ### Marquee (signature)
-- Full-width band with hairline top and bottom borders; uppercase display text at `text-2xl`/`text-3xl` separated by amber `✦` glyphs, scrolling continuously and pausing on hover or touch.
+- Full-width band with hairline top and bottom borders; uppercase display text at `text-2xl`/`text-3xl` separated by amber `✦` glyphs, scrolling continuously and pausing on hover or touch. Scroll velocity leans on its pace (fast scroll speeds it, scrolling up walks it backwards) with a slight bounded skew.
 
 ### Eyebrow
 - Mono amber `text-sm`, wide tracking, written as a code comment (`// contact me`). Rationed per the Rationed Eyebrow Rule.
@@ -173,11 +174,13 @@ Controls are tactile instruments: square, mono-labeled, immediate. They respond 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Safelight Amber to interactive intent and key metadata — buttons, eyebrows, focus, caret, timeline markers (The One Voice Rule).
+- **Do** keep Safelight Amber to interactive intent and key metadata — buttons, eyebrows, focus, caret, timeline markers, scroll progress (The One Voice Rule).
 - **Do** write labels in the mono engineering voice: `<work>`, `// contact me`, `.frameworks`.
 - **Do** separate sections with 1px Hairline Graphite borders and vertical rhythm, never card boxes.
 - **Do** keep buttons square with a fast press compression (150ms, scale 0.97).
-- **Do** reveal content with the masked-line or blur-rise choreography using the expo ease (`cubic-bezier(0.22, 1, 0.36, 1)`), and honor `prefers-reduced-motion` fully.
+- **Do** reveal content with the masked-line or develop choreography (blur + a breath of over-exposure settling) using the expo ease (`cubic-bezier(0.22, 1, 0.36, 1)`), and honor `prefers-reduced-motion` fully.
+- **Do** keep content visible by default: the unexposed pre-reveal state exists only under `html.js`, so no-JS, print, and crawlers always see the full page (The Develop Reveal Rule).
+- **Do** decode section titles once on first entry (scramble) — the engineering voice greeting each section — and let the hero name's variable weight wave near the cursor (700→800).
 
 ### Don't:
 - **Don't** use gradient color washes, neon glows, or glassmorphism cards — depth comes from tonal layering and grain.

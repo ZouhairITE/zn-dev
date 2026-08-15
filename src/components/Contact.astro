@@ -3,10 +3,13 @@ import { contact, site } from "../data/portfolio";
 const emailLocal = site.email.split("@")[0];
 ---
 
-<section id="contact" class="border-t border-line">
-  <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+<section id="contact" class="relative overflow-hidden border-t border-line">
+  <div class="light-leak light-leak-contact" aria-hidden="true"></div>
+  <div class="grain-boost" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
     <p class="eyebrow reveal">// contact me</p>
     <h2
+      data-scramble-once
       class="reveal reveal-title mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-bone md:text-7xl"
     >
       {contact.heading}
@@ -18,7 +21,8 @@ const emailLocal = site.email.split("@")[0];
       <a
         href={`mailto:${site.email}`}
         data-magnetic
-        class="inline-block bg-signal px-8 py-4 font-mono text-base font-bold text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        id="contact-cta"
+        class="contact-cta inline-block bg-signal px-8 py-4 font-mono text-base font-bold text-ink hover:bg-signal/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         <span class="sm:hidden">{emailLocal}</span>
         <span class="hidden sm:inline">{site.email}</span>
@@ -31,9 +35,8 @@ const emailLocal = site.email.split("@")[0];
   <div
     class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 items-center text-center sm:flex-row sm:items-center sm:justify-between"
   >
-    <p class="font-mono text-sm text-slate">
-      © {new Date().getFullYear()}
-      {site.name}. Built with Astro.
+    <p class="font-mono text-sm text-slate" data-scramble>
+      © {new Date().getFullYear()}{" "}{site.name}. Built with Astro.
     </p>
     <ul class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
       {
@@ -54,3 +57,25 @@ const emailLocal = site.email.split("@")[0];
     </ul>
   </div>
 </footer>
+
+<script>
+  // One-shot CTA pulse: a single expanding ring when the email button first
+  // enters view — an arrival acknowledgment, never a looping attention seeker.
+  const initCtaPulse = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cta = document.getElementById("contact-cta");
+    if (reduced || !cta) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        // let the develop reveal settle before the ring fires
+        setTimeout(() => cta.classList.add("has-pulsed"), 650);
+      },
+      { threshold: 0.8 },
+    );
+    io.observe(cta);
+  };
+
+  initCtaPulse();
+</script>

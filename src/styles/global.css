@@ -15,11 +15,18 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Small transform pops only (timeline dot ignition). Never for entrances. */
   --ease-out-back: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  --dur-press: 150ms;
+  --dur-state: 250ms;
+  --dur-enter: 600ms;
+  --stagger-step: 60ms;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
 body {
@@ -74,11 +81,12 @@ body::after {
   }
 }
 
-/* ---- Jakub enter: opacity + translateY + blur, applied selectively ---- */
+/* ---- Jakub enter: opacity + translateY + blur + a breath of over-exposure
+   that settles, like a print coming up in the developer bath ---- */
 .rise {
   opacity: 0;
   transform: translateY(24px);
-  filter: blur(6px);
+  filter: blur(6px) brightness(1.45);
   animation: rise-in 0.9s var(--ease-out-expo) forwards;
   animation-delay: var(--d, 0s);
 }
@@ -87,34 +95,38 @@ body::after {
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
+    filter: blur(0) brightness(1);
   }
 }
 
-/* ---- Scroll reveal (IO-driven, subtle; titles get blur, body does not) ---- */
+/* ---- Develop reveal (IO-driven). Content is VISIBLE BY DEFAULT; the
+   unexposed state exists only under html.js, so no-JS, print, crawlers and
+   preview tools always see the full page. Titles develop through blur and
+   exposure; body copy stays a quiet opacity + rise. ---- */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition:
     opacity 0.7s var(--ease-out-expo),
-    transform 0.7s var(--ease-out-expo);
-}
-
-.reveal-title {
-  filter: blur(5px);
-  transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo),
     filter 0.8s var(--ease-out-expo);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition-delay: var(--rd, 0ms);
 }
 
-/* ---- Hero name characters (dodge targets) ---- */
+html.js .reveal-title {
+  filter: blur(6px) brightness(1.5);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---- Hero name characters (dodge + weight-wave targets) ---- */
 .hero-char {
   display: inline-block;
   will-change: transform;
@@ -138,7 +150,46 @@ body::after {
   transform-origin: top;
 }
 
-/* ---- Work preview panel ---- */
+/* Timeline dots — amber by default (no-JS, reduced motion). Under JS they
+   rest as graphite and ignite as the drawn line passes them. */
+.timeline-dot {
+  background: var(--color-signal);
+  transition:
+    transform 0.35s var(--ease-out-back),
+    background-color 0.35s var(--ease-out-expo);
+}
+
+html.js .timeline-dot {
+  background: var(--color-line);
+}
+
+html.js .timeline-entry.is-lit .timeline-dot {
+  background: var(--color-signal);
+  transform: scale(1.3);
+}
+
+/* ---- Work rows: tonal sweep on hover (the row develops under the cursor) ---- */
+.work-row {
+  position: relative;
+}
+
+.work-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-panel);
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.work-row:hover::before {
+  transform: scaleX(1);
+}
+
+/* ---- Work preview panel: image develops from underexposed to full ---- */
 .work-preview {
   clip-path: inset(12% 6% 12% 6% round 4px);
   opacity: 0;
@@ -150,12 +201,77 @@ body::after {
   will-change: transform;
 }
 
+.work-preview img {
+  filter: brightness(0.5) saturate(0.1) contrast(1.05);
+  transition: filter 0.55s var(--ease-out-expo) 0.08s;
+}
+
 .work-preview.is-open {
   clip-path: inset(0 0 0 0 round 4px);
   opacity: 1;
 }
 
-/* ---- Nav scramble underline ---- */
+.work-preview.is-open img {
+  filter: brightness(1) saturate(1) contrast(1);
+}
+
+/* ---- Stack cascade: chips develop per column, bounded stagger ---- */
+html.js .stack-group li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s var(--ease-out-expo) calc(var(--i, 0) * 45ms),
+    transform 0.5s var(--ease-out-expo) calc(var(--i, 0) * 45ms),
+    color 0.2s;
+}
+
+html.js .stack-group.is-visible li {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Light leak: the one extra light in the room. Static, bounded,
+   never above 9% amber; hero top-right and contact floor only. ---- */
+.light-leak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.light-leak-hero {
+  background: radial-gradient(55% 40% at 72% -6%, rgb(255 178 36 / 0.08), transparent 70%);
+}
+
+.light-leak-contact {
+  background: radial-gradient(52% 46% at 50% 108%, rgb(255 178 36 / 0.09), transparent 70%);
+}
+
+/* Extra grain toward the end of the page — the print fully developed. */
+.grain-boost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Contact CTA: a single pulse ring when it first enters view.
+   One-shot acknowledgment, never a loop. ---- */
+@keyframes cta-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 178 36 / 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0 0 22px rgb(255 178 36 / 0);
+  }
+}
+
+html.js .contact-cta.has-pulsed {
+  animation: cta-pulse 0.9s var(--ease-out-expo) 1;
+}
+
+/* ---- Nav scramble underline + active-section state ---- */
 .nav-link {
   position: relative;
 }
@@ -178,10 +294,21 @@ body::after {
   transform-origin: left;
 }
 
+/* Active section: underline stays drawn, text lifts to bone. Must follow
+   the hover rule so the active state holds after the pointer leaves. */
+.nav-link.is-active {
+  color: var(--color-bone);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 /* ---- Press feedback (Emil: tactile, fast) ---- */
 .pressable {
   transition:
-    transform 0.15s var(--ease-out-expo),
+    transform var(--dur-press) var(--ease-out-expo),
     color 0.2s,
     border-color 0.2s,
     background-color 0.2s;
@@ -204,10 +331,17 @@ body::after {
     filter: none;
   }
 
-  .reveal {
+  .reveal,
+  html.js .reveal {
     opacity: 1;
     transform: none;
     filter: none;
+    transition: none;
+  }
+
+  html.js .stack-group li {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 

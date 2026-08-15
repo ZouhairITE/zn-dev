@@ -5,6 +5,7 @@ import { stack } from '../data/portfolio';
 <section id="stack" class="border-t border-line">
   <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
     <h2
+      data-scramble-once
       class="reveal reveal-title font-display text-4xl font-bold tracking-tight text-bone md:text-5xl"
     >
       Tools I reach for
@@ -13,11 +14,14 @@ import { stack } from '../data/portfolio';
     <div class="mt-14 grid grid-cols-2 gap-6 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {
         stack.map((group) => (
-          <div class="reveal">
+          <div class="stack-group reveal">
             <h3 class="font-mono text-sm text-signal">.{group.group}</h3>
             <ul class="mt-4 space-y-2.5">
-              {group.items.map((item) => (
-                <li class="border-b border-line/60 pb-2.5 text-slate transition-colors duration-200 hover:text-bone">
+              {group.items.map((item, i) => (
+                <li
+                  style={`--i: ${i}`}
+                  class="border-b border-line/60 pb-2.5 text-slate transition-colors duration-200 hover:text-bone"
+                >
                   {item}
                 </li>
               ))}
